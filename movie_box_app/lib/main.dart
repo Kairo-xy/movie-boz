@@ -83,9 +83,10 @@ class _MovieBoxAppState extends State<MovieBoxApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    const background = Color(0xFF101519);
-    const surface = Color(0xFF1D2529);
-    const accent = Color(0xFFF2B86B);
+    const background = Color(0xFF090D12);
+    const surface = Color(0xFF141B24);
+    const elevated = Color(0xFF1B2531);
+    const accent = Color(0xFFFFC36E);
     return MaterialApp(
       scaffoldMessengerKey: messengerKey,
       title: 'MovieBox',
@@ -96,21 +97,98 @@ class _MovieBoxAppState extends State<MovieBoxApp> with WidgetsBindingObserver {
         scaffoldBackgroundColor: background,
         colorScheme: const ColorScheme.dark(
           primary: accent,
-          secondary: accent,
+          secondary: Color(0xFF9CC9FF),
           surface: surface,
-          onSurface: Color(0xFFF0F1ED),
+          onSurface: Color(0xFFF3F5F8),
+          surfaceContainer: surface,
+          surfaceContainerHigh: elevated,
+          outline: Color(0xFF344252),
         ),
+        splashFactory: InkSparkle.splashFactory,
         appBarTheme: const AppBarTheme(
           backgroundColor: background,
+          foregroundColor: Color(0xFFF3F5F8),
           elevation: 0,
+          centerTitle: false,
+          titleTextStyle: TextStyle(
+            color: Color(0xFFF3F5F8),
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.4,
+          ),
         ),
-        cardTheme: const CardThemeData(color: surface),
+        navigationBarTheme: NavigationBarThemeData(
+          height: 72,
+          backgroundColor: const Color(0xFF101720),
+          indicatorColor: accent.withValues(alpha: 0.16),
+          labelTextStyle: WidgetStateProperty.resolveWith((states) =>
+            TextStyle(
+              fontSize: 11,
+              fontWeight: states.contains(WidgetState.selected)
+                  ? FontWeight.w700 : FontWeight.w500,
+            ),
+          ),
+          iconTheme: WidgetStateProperty.resolveWith((states) =>
+            IconThemeData(
+              size: 22,
+              color: states.contains(WidgetState.selected)
+                  ? accent : const Color(0xFF9AA8B8),
+            ),
+          ),
+        ),
+        navigationRailTheme: const NavigationRailThemeData(
+          backgroundColor: Color(0xFF101720),
+          selectedIconTheme: IconThemeData(color: accent),
+          unselectedIconTheme: IconThemeData(color: Color(0xFF9AA8B8)),
+          indicatorColor: Color(0x2EFFC36E),
+          labelType: NavigationRailLabelType.all,
+        ),
+        cardTheme: CardThemeData(
+          color: surface,
+          elevation: 0,
+          margin: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(18)),
+            side: BorderSide(color: Color(0xFF263342), width: 0.7),
+          ),
+        ),
+        chipTheme: ChipThemeData(
+          backgroundColor: elevated,
+          selectedColor: const Color(0x2EFFC36E),
+          side: const BorderSide(color: Color(0xFF2A3949)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          labelStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        dividerTheme: const DividerThemeData(
+          color: Color(0xFF25313E),
+          thickness: 0.7,
+          space: 1,
+        ),
+        snackBarTheme: SnackBarThemeData(
+          backgroundColor: elevated,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: surface,
+          fillColor: elevated,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          hintStyle: const TextStyle(color: Color(0xFF8291A2)),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(18),
             borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18),
+            borderSide: const BorderSide(color: Color(0xFF263545)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18),
+            borderSide: const BorderSide(color: accent, width: 1.4),
           ),
         ),
       ),
