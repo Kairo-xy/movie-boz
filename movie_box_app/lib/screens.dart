@@ -124,31 +124,106 @@ class Poster extends StatelessWidget {
   final MovieTitle title;
   final VoidCallback onTap;
   const Poster({super.key, required this.title, required this.onTap});
+
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 130,
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      focusColor: const Color(0x66F2B86B),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: AspectRatio(
-              aspectRatio: 2 / 3,
-              child: Artwork(url: title.poster),
+    width: 138,
+    child: Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(17),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(17),
+        focusColor: const Color(0x33FFC36E),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(17),
+                  border: Border.all(color: const Color(0xFF293747), width: 0.8),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x55000000),
+                      blurRadius: 14,
+                      offset: Offset(0, 7),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Artwork(url: title.poster, width: 420),
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.transparent, Color(0x66000000)],
+                            stops: [0.55, 1],
+                          ),
+                        ),
+                      ),
+                      if (title.rating != null && title.rating!.isNotEmpty)
+                        Positioned(
+                          top: 8,
+                          left: 8,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: const Color(0xD9090D12),
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: const Color(0x44FFFFFF)),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.star_rounded, size: 12, color: Color(0xFFFFC36E)),
+                                  const SizedBox(width: 3),
+                                  Text(title.rating!, style: const TextStyle(
+                                    fontSize: 10, fontWeight: FontWeight.w700,
+                                  )),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (!title.available)
+                        const Positioned(
+                          right: 8,
+                          top: 8,
+                          child: Icon(Icons.info_outline_rounded,
+                            size: 17, color: Colors.white70),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
             ),
-          ),
-          const SizedBox(height: 7),
-          Text(
-            title.title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-          ),
-        ],
+            const SizedBox(height: 9),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: Text(
+                title.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w650,
+                  fontSize: 13,
+                  height: 1.2,
+                  letterSpacing: -0.15,
+                  color: Color(0xFFE9EEF5),
+                ),
+              ),
+            ),
+            const SizedBox(height: 2),
+          ],
+        ),
       ),
     ),
   );
@@ -165,7 +240,7 @@ class TitleGrid extends StatelessWidget {
       6,
     );
     return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 22),
       sliver: SliverGrid.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns,
@@ -184,20 +259,40 @@ class TitleGrid extends StatelessWidget {
 class ScreenHeader extends StatelessWidget {
   final String title;
   const ScreenHeader(this.title, {super.key});
+
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(18, 17, 12, 10),
+    padding: const EdgeInsets.fromLTRB(20, 19, 14, 12),
     child: Row(
       children: [
+        Container(
+          width: 4,
+          height: 29,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFC36E),
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
+        const SizedBox(width: 11),
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontSize: 27,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.9,
+              height: 1.05,
+            ),
           ),
         ),
-        IconButton(
+        IconButton.filledTonal(
           tooltip: 'Settings',
-          icon: const Icon(Icons.settings_outlined),
+          style: IconButton.styleFrom(
+            backgroundColor: const Color(0xFF182330),
+            foregroundColor: const Color(0xFFFFC36E),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          icon: const Icon(Icons.tune_rounded, size: 20),
           onPressed: () => Navigator.pushNamed(context, '/settings'),
         ),
       ],
@@ -561,14 +656,18 @@ class MovieRow extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
+        padding: const EdgeInsets.fromLTRB(20, 18, 18, 12),
         child: Text(
           heading,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.45,
+          ),
         ),
       ),
       SizedBox(
-        height: 245,
+        height: 258,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 18),
