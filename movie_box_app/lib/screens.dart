@@ -213,7 +213,7 @@ class Poster extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontWeight: FontWeight.w650,
+                  fontWeight: FontWeight.w600,
                   fontSize: 13,
                   height: 1.2,
                   letterSpacing: -0.15,
